@@ -1,0 +1,17 @@
+---
+import { hobbies } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="hobbies" title="爱好">
+  <ul class="grid gap-6 sm:grid-cols-2">
+    {
+      hobbies.map((hobby) => (
+        <li>
+          <h3 class="font-medium text-neutral-900 dark:text-neutral-100">{hobby.name}</h3>
+          <p class="mt-1 text-sm text-neutral-500">{hobby.description}</p>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

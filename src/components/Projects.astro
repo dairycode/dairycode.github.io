@@ -1,0 +1,49 @@
+---
+import { projects } from '../data/profile';
+import { externalLinkAttrs } from '../utils/link';
+import Section from './Section.astro';
+
+const cardClass =
+  'group block h-full rounded-2xl border border-neutral-200 p-6 transition-colors dark:border-neutral-800';
+---
+
+<Section id="projects" title="项目">
+  <ul class="grid gap-4 sm:grid-cols-2">
+    {
+      projects.map((project) => {
+        const body = (
+          <>
+            <h3 class="flex items-center justify-between font-medium text-neutral-900 dark:text-neutral-100">
+              {project.name}
+              {project.href && (
+                <span
+                  class="text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900 dark:text-neutral-600 dark:group-hover:text-neutral-100"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+              )}
+            </h3>
+            <p class="mt-2 text-sm leading-relaxed text-neutral-500">{project.description}</p>
+            <p class="mt-4 text-xs text-neutral-400 dark:text-neutral-500">{project.tags.join(' / ')}</p>
+          </>
+        );
+        return (
+          <li>
+            {project.href ? (
+              <a
+                href={project.href}
+                {...externalLinkAttrs(project.href)}
+                class:list={[cardClass, 'hover:border-neutral-400 dark:hover:border-neutral-600']}
+              >
+                {body}
+              </a>
+            ) : (
+              <div class={cardClass}>{body}</div>
+            )}
+          </li>
+        );
+      })
+    }
+  </ul>
+</Section>
