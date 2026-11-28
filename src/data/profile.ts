@@ -27,7 +27,7 @@ export const site = {
 export const profile = {
   name,
   headline: '做些好用的小东西。',
-  introduction: '这里放一些喜欢的照片，以及自己做的小项目。做工具时，我希望它们实用、好上手，也没有广告。',
+  introduction: '这里放一些喜欢的照片，以及自己做的个人项目。做工具时，我希望它们实用、好上手，也没有广告。',
   cover: {
     src: '/images/horse.webp',
     mobileSrc: '/images/horse-mobile.webp',
@@ -79,7 +79,7 @@ export const photos: Photo[] = [
 ];
 
 export const navItems = [
-  { label: '小项目', href: '#projects' },
+  { label: '个人项目', href: '#projects' },
   { label: '想法', href: '#notes' },
   { label: '照片', href: '#photos' },
 ];
