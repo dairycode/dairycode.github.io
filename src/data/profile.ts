@@ -33,18 +33,18 @@ const name = 'dairycode';
 
 export const site = {
   title: `${name} · 个人主页`,
-  description: '分享喜欢的照片、正在玩的技术，以及自己做的实用小工具。',
+  description: '分享个人项目、在用的技术与旅行照片。',
 };
 
 export const profile = {
   name,
   headline: '做些好用的小东西。',
-  introduction: '这里放一些喜欢的照片，以及自己做的个人项目。做工具时，我希望它们实用、好上手，也没有广告。',
+  introduction: '这里记录我的旅行照片和个人项目。做工具时，希望它们实用、易上手、没有广告。',
   cover: {
     src: '/images/horse.webp',
     mobileSrc: '/images/horse-mobile.webp',
     alt: '一匹黑白花马站在草地上，身后是石墙和远山',
-    caption: '一张我很喜欢的马的照片。',
+    caption: '旅途中遇见的马，很喜欢的一张。',
   },
 };
 
@@ -62,7 +62,7 @@ export const techInterests: TechGroup[] = [
     label: '在玩',
     items: [
       { name: 'AI Coding', note: '围绕 pi 在写 VS Code 插件。' },
-      { name: '小程序', note: '顺手给朋友聚会做了个记账工具。' },
+      { name: '小程序', note: '为朋友聚会写的记账工具。' },
     ],
   },
   {
@@ -75,7 +75,7 @@ export const projects: Project[] = [
   {
     name: 'Pi Agent Sidebar',
     category: 'VS Code 扩展',
-    description: '把 Pi Agent 放进 VS Code 侧栏。写代码时可以继续对话，也能直接把文件或选中的代码放进会话。',
+    description: '把 Pi Agent 常驻 VS Code 侧栏，写代码时随时对话，文件或选中的代码可直接加入会话。',
     href: 'https://marketplace.visualstudio.com/items?itemName=dairycode.pi-sidebar',
     image: '/images/project-pi.webp',
     imageAlt: 'Pi Agent Sidebar 在 VS Code 侧栏里展示对话和项目介绍',
@@ -83,7 +83,7 @@ export const projects: Project[] = [
   {
     name: '开发工具包',
     category: '网页工具',
-    description: '把 JSON 格式化、时间戳转换、编码和二维码这些常用操作放在一起，输入只在浏览器里处理。',
+    description: 'JSON 格式化、时间戳转换、编码、二维码等常用工具的集合，所有输入只在浏览器本地处理。',
     href: 'https://dairycode.top/',
     image: '/images/project-devtools.webp',
     imageAlt: '开发工具包的时间戳转换页面',
@@ -91,7 +91,7 @@ export const projects: Project[] = [
   {
     name: '蒸蚌桌游',
     category: '微信小程序',
-    description: '朋友聚在一起打牌、玩桌游时，可以在同一个房间里记分，散场前自动算出怎么结算。',
+    description: '朋友聚会打牌、玩桌游时，同房间实时记分，散场前自动算好结算。',
     href: 'https://github.com/dairycode/play-tools',
   },
 ];
