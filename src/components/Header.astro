@@ -5,7 +5,18 @@ import ThemeToggle from './ThemeToggle.astro';
 
 <header class="sticky top-0 z-20 border-b border-line bg-canvas/90 backdrop-blur-xl">
   <div class="site-width flex h-16 items-center justify-between gap-2 sm:gap-6">
-    <a href="#top" class="shrink-0 text-base font-semibold tracking-tight">{profile.name}</a>
+    <div class="flex shrink-0 items-center gap-2">
+      <a
+        href={`https://github.com/${profile.name}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub 主页"
+        class="inline-flex min-h-11 items-center transition-opacity hover:opacity-75"
+      >
+        <img src="/images/logo.png" alt="" width="76" height="96" class="h-8 w-auto" />
+      </a>
+      <a href="#top" class="text-base font-semibold tracking-tight">{profile.name}</a>
+    </div>
     <div class="flex items-center gap-3 sm:gap-7">
       <nav aria-label="页面导航">
         <ul class="flex gap-2.5 text-sm whitespace-nowrap text-muted sm:gap-6">

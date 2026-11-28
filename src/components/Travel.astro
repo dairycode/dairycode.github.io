@@ -89,13 +89,14 @@ import { trips } from '../data/profile';
           return { type: 'LineString', coordinates } as const;
         }),
     );
-    // 地球初始朝向所有地点的中心。
+    // 初始朝向地点所在的经线；俯仰角保持 0，地轴垂直、自转沿水平方向。
     const meanOf = (index: 0 | 1) => places.reduce((sum, place) => sum + place.coords[index], 0) / places.length;
-    const rotation = { lambda: -meanOf(0), phi: -meanOf(1) };
+    const rotation = { lambda: -meanOf(0), phi: 0 };
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const graticule = geoGraticule().step([20, 20])();
 
-    const projection = geoOrthographic().clipAngle(90).rotate([rotation.lambda, rotation.phi]);
+    const AXIAL_TILT = -23.44; // 真实地轴倾角（相对公转轨道面）
+    const projection = geoOrthographic().clipAngle(90).rotate([rotation.lambda, rotation.phi, AXIAL_TILT]);
     const path = geoPath(projection, context);
 
     let land: Feature | FeatureCollection | null = null;
@@ -177,7 +178,9 @@ import { trips } from '../data/profile';
       if (!dragging && !reducedMotion && time >= resumeAt) {
         const delta = Math.min(64, time - lastFrameTime || 16);
         rotation.lambda = (rotation.lambda + ROTATION_SPEED * delta + 360) % 360;
-        projection.rotate([rotation.lambda, rotation.phi]);
+        // 拖拽产生的倾斜在自转时缓慢回正，保持垂直视角
+        if (Math.abs(rotation.phi) > 0.2) rotation.phi *= 0.99;
+        projection.rotate([rotation.lambda, rotation.phi, AXIAL_TILT]);
         dirty = true;
       }
       lastFrameTime = time;
@@ -207,7 +210,7 @@ import { trips } from '../data/profile';
       rotation.lambda = (rotation.lambda + deltaX * 0.35 + 360) % 360;
       // 抓住球面拖动的直觉：向上滑时正面跟着上移，视野中心向南（phi 取负号）。
       rotation.phi = Math.min(90, Math.max(-90, rotation.phi - deltaY * 0.35));
-      projection.rotate([rotation.lambda, rotation.phi]);
+      projection.rotate([rotation.lambda, rotation.phi, AXIAL_TILT]);
       dirty = true;
     });
     const endDrag = () => {

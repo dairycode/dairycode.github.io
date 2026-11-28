@@ -3,8 +3,8 @@ interface Project {
   category: string;
   description: string;
   href: string;
-  image?: string; // 为空时展示占位图形
-  imageAlt?: string;
+  repo?: string; // GitHub 源码地址，展示在卡片标题旁
+  images?: { src: string; alt: string }[]; // 为空时展示占位图形；多张时并排展示
 }
 
 interface TechGroup {
@@ -77,22 +77,28 @@ export const projects: Project[] = [
     category: 'VS Code 扩展',
     description: '把 Pi Agent 常驻 VS Code 侧栏，写代码时随时对话，文件或选中的代码可直接加入会话。',
     href: 'https://marketplace.visualstudio.com/items?itemName=dairycode.pi-sidebar',
-    image: '/images/project-pi.webp',
-    imageAlt: 'Pi Agent Sidebar 在 VS Code 侧栏里展示对话和项目介绍',
+    repo: 'https://github.com/dairycode/pi-agent-sidebar',
+    images: [{ src: '/images/project-pi.webp', alt: 'Pi Agent Sidebar 在 VS Code 侧栏里展示对话和项目介绍' }],
   },
   {
     name: '开发工具包',
     category: '网页工具',
     description: 'JSON 格式化、时间戳转换、编码、二维码等常用工具的集合，所有输入只在浏览器本地处理。',
     href: 'https://dairycode.top/',
-    image: '/images/project-devtools.webp',
-    imageAlt: '开发工具包的时间戳转换页面',
+    repo: 'https://github.com/dairycode/dev-tools',
+    images: [{ src: '/images/project-devtools.webp', alt: '开发工具包的 URL 编码/解码页面' }],
   },
   {
     name: '蒸蚌桌游',
     category: '微信小程序',
     description: '朋友聚会打牌、玩桌游时，同房间实时记分，散场前自动算好结算。',
     href: 'https://github.com/dairycode/play-tools',
+    repo: 'https://github.com/dairycode/play-tools',
+    images: [
+      { src: '/images/project-playtools-home.webp', alt: '蒸蚌桌游（游戏助手）的首页' },
+      { src: '/images/project-playtools-create.webp', alt: '蒸蚌桌游的创建房间页' },
+      { src: '/images/project-playtools-room.webp', alt: '蒸蚌桌游的房间记账页，展示成员余额和转账记录' },
+    ],
   },
 ];
 
