@@ -205,7 +205,8 @@ import { trips } from '../data/profile';
       lastPointerX = event.clientX;
       lastPointerY = event.clientY;
       rotation.lambda = (rotation.lambda + deltaX * 0.35 + 360) % 360;
-      rotation.phi = Math.min(90, Math.max(-90, rotation.phi + deltaY * 0.35));
+      // 抓住球面拖动的直觉：向上滑时正面跟着上移，视野中心向南（phi 取负号）。
+      rotation.phi = Math.min(90, Math.max(-90, rotation.phi - deltaY * 0.35));
       projection.rotate([rotation.lambda, rotation.phi]);
       dirty = true;
     });
