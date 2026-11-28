@@ -9,4 +9,4 @@ npm run dev
 
 修改内容：编辑 `src/data/profile.ts`。旧版 Hexo 博客保存在 tag `legacy-hexo`。
 
-首页照片的网页版本位于 `public/images/`；想法与照片内容在 `src/data/profile.ts` 里维护。
+首页照片的网页版本位于 `public/images/`；个人项目、技术与照片内容在 `src/data/profile.ts` 里维护。

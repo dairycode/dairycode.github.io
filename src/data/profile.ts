@@ -7,9 +7,9 @@ interface Project {
   imageAlt?: string;
 }
 
-interface Note {
-  date: string;
-  text: string;
+interface TechGroup {
+  label: string;
+  items: { name: string; note: string }[];
 }
 
 interface Photo {
@@ -21,7 +21,7 @@ const name = 'dairycode';
 
 export const site = {
   title: `${name} · 个人主页`,
-  description: '分享喜欢的照片、一些想法，以及自己做的实用小工具。',
+  description: '分享喜欢的照片、正在玩的技术，以及自己做的实用小工具。',
 };
 
 export const profile = {
@@ -36,11 +36,27 @@ export const profile = {
   },
 };
 
-// 占位文案：想好之后直接替换，一行一条，按时间倒序排列。
-export const notes: Note[] = [
-  { date: '2026-09-20', text: '占位：这里放一条短想法，一句话就够。' },
-  { date: '2026-08-12', text: '占位：也可以是对某个工具、某本书的只言片语。' },
-  { date: '2026-07-01', text: '占位：写得随意一点，不用像文章。' },
+// "想试"目前是占位：换成最近真想动手的技术即可。
+export const techInterests: TechGroup[] = [
+  {
+    label: '在用',
+    items: [
+      { name: 'Go', note: '服务端首选，标准库够用，写起来省心。' },
+      { name: 'TypeScript', note: '项目一大就离不开。' },
+      { name: 'Astro', note: '你现在看的这个页面就是用它搭的。' },
+    ],
+  },
+  {
+    label: '在玩',
+    items: [
+      { name: 'AI Coding', note: '围绕 pi 在写 VS Code 插件。' },
+      { name: '小程序', note: '顺手给朋友聚会做了个记账工具。' },
+    ],
+  },
+  {
+    label: '想试',
+    items: [{ name: '占位', note: '最近想碰但还没动手的技术，写在这里。' }],
+  },
 ];
 
 export const projects: Project[] = [
@@ -80,6 +96,6 @@ export const photos: Photo[] = [
 
 export const navItems = [
   { label: '个人项目', href: '#projects' },
-  { label: '想法', href: '#notes' },
+  { label: '技术', href: '#tech' },
   { label: '照片', href: '#photos' },
 ];
