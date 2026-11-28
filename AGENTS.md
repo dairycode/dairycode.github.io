@@ -9,6 +9,7 @@
 - 每个页面区块是 `src/components/` 下的一个组件，统一用 `Section.astro` 包裹。
 - 样式优先使用 Tailwind 工具类；明暗主题用 `dark:` 变体（基于 `html.dark` class）。
 - 静态资源（头像、照片、简历 PDF）放 `public/`。
+- 不要自动 git commit / push：改动验证后留在工作区，由用户自行提交。
 
 ## 命令
 

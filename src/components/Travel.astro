@@ -106,9 +106,9 @@ import { trips } from '../data/profile';
     const ROTATION_SPEED = 0.018; // 度/毫秒，约两分钟自转一圈
 
     const themeColor = (variable: string) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
-    let colors = { line: '', mist: '', accent: '' };
+    let colors = { line: '', land: '', accent: '' };
     const refreshColors = () => {
-      colors = { line: themeColor('--line'), mist: themeColor('--mist'), accent: themeColor('--accent') };
+      colors = { line: themeColor('--line'), land: themeColor('--globe-land'), accent: themeColor('--accent') };
       dirty = true;
     };
 
@@ -138,7 +138,7 @@ import { trips } from '../data/profile';
         context.globalAlpha = 1;
         context.beginPath();
         path(land);
-        context.fillStyle = colors.mist;
+        context.fillStyle = colors.land;
         context.fill();
       }
       // 球体轮廓
@@ -149,9 +149,9 @@ import { trips } from '../data/profile';
       context.lineWidth = Math.max(1, width * 0.0016);
       context.stroke();
       // 航线（大圆弧）
-      context.globalAlpha = 0.85;
+      context.globalAlpha = 1;
       context.strokeStyle = colors.accent;
-      context.lineWidth = Math.max(1.25, width * 0.0022);
+      context.lineWidth = Math.max(1.75, width * 0.0028);
       for (const leg of legGeometries) {
         context.beginPath();
         path(leg);
@@ -161,7 +161,7 @@ import { trips } from '../data/profile';
       context.globalAlpha = 1;
       context.fillStyle = colors.accent;
       const center: [number, number] = [-rotation.lambda, -rotation.phi];
-      const radius = Math.max(2, width * 0.006);
+      const radius = Math.max(2.5, width * 0.0075);
       for (const place of places) {
         if (geoDistance(place.coords, center) > Math.PI / 2 - 0.03) continue;
         const point = projection(place.coords);

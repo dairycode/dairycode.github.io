@@ -24,6 +24,7 @@
     --line: #e0e4e9;
     --accent: #1a5fc4;
     --mist: #ecf2f9;
+    --globe-land: #d7e2ef; /* 地球陆地填充，需比底色深一档才看得清 */
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     color-scheme: light;
@@ -37,6 +38,7 @@
     --line: #303842;
     --accent: #93bcff;
     --mist: #202c3c;
+    --globe-land: #2d3a4c;
     color-scheme: dark;
   }
 
