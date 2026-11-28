@@ -1,0 +1,247 @@
+---
+import { trips } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="travel" title="旅行" class="mt-14 border-t border-line pt-10 pb-12 sm:mt-20 sm:pt-13 sm:pb-16">
+  <div class="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12">
+    <canvas
+      id="travel-globe"
+      role="img"
+      aria-label="旅行路线地球，标注了去过的地方和航线，可以拖拽旋转"
+      class="mx-auto block aspect-square w-full max-w-105 touch-pan-y cursor-grab active:cursor-grabbing lg:mx-0"
+    ></canvas>
+    <ol class="space-y-9">
+      {trips.map((trip) => (
+        <li>
+          <h3 class="text-lg font-semibold tracking-tight">
+            <span class="text-accent tabular-nums">{trip.year}</span>
+            <span aria-hidden="true"> · </span>
+            {trip.title}
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">
+            {trip.places.map((place) => place.name).join(' → ')}
+          </p>
+          <ul class="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
+            {trip.photos.map((photo) => (
+              <li>
+                <button
+                  type="button"
+                  data-photo={photo.src}
+                  data-photo-alt={photo.alt}
+                  aria-label={`放大查看：${photo.alt}`}
+                  class="block w-full overflow-hidden rounded-xl bg-mist sm:rounded-2xl"
+                >
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                    width="1600"
+                    height="900"
+                    class="aspect-3/2 w-full object-cover transition-transform duration-300 hover:scale-[1.04] motion-reduce:transition-none motion-reduce:hover:scale-100"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<dialog id="photo-dialog" class="mx-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-black/75">
+  <img id="photo-dialog-image" alt="" class="max-h-[85vh] max-w-full rounded-xl" />
+</dialog>
+
+<script>
+import { geoDistance, geoGraticule, geoInterpolate, geoOrthographic, geoPath } from 'd3-geo';
+import { feature } from 'topojson-client';
+import type { Feature, FeatureCollection } from 'geojson';
+import type { MultiPolygon, Topology } from 'topojson-specification';
+import { trips } from '../data/profile';
+
+  const dialog = document.getElementById('photo-dialog') as HTMLDialogElement | null;
+  const dialogImage = document.getElementById('photo-dialog-image') as HTMLImageElement | null;
+  if (dialog && dialogImage) {
+    for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-photo]')) {
+      trigger.addEventListener('click', () => {
+        dialogImage.src = trigger.dataset.photo ?? '';
+        dialogImage.alt = trigger.dataset.photoAlt ?? '';
+        dialog.showModal();
+      });
+    }
+    // 点击图片或背景任意位置关闭，Esc 由原生 dialog 处理。
+    dialog.addEventListener('click', () => dialog.close());
+  }
+
+  const canvas = document.getElementById('travel-globe') as HTMLCanvasElement | null;
+  const context = canvas?.getContext('2d');
+  if (canvas && context) {
+    const places = trips.flatMap((trip) => trip.places);
+    const legGeometries = trips.flatMap((trip) =>
+      trip.places
+        .slice(0, -1)
+        .map((place, index) => {
+          const interpolate = geoInterpolate(place.coords, trip.places[index + 1].coords);
+          const coordinates = Array.from({ length: 49 }, (_, step) => interpolate(step / 48));
+          return { type: 'LineString', coordinates } as const;
+        }),
+    );
+    // 地球初始朝向所有地点的中心。
+    const meanOf = (index: 0 | 1) => places.reduce((sum, place) => sum + place.coords[index], 0) / places.length;
+    const rotation = { lambda: -meanOf(0), phi: -meanOf(1) };
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const graticule = geoGraticule().step([20, 20])();
+
+    const projection = geoOrthographic().clipAngle(90).rotate([rotation.lambda, rotation.phi]);
+    const path = geoPath(projection, context);
+
+    let land: Feature | FeatureCollection | null = null;
+    let dirty = true;
+    let dragging = false;
+    let resumeAt = 0;
+    let lastFrameTime = 0;
+    const ROTATION_SPEED = 0.018; // 度/毫秒，约两分钟自转一圈
+
+    const themeColor = (variable: string) => getComputedStyle(document.documentElement).getPropertyValue(variable).trim();
+    let colors = { line: '', mist: '', accent: '' };
+    const refreshColors = () => {
+      colors = { line: themeColor('--line'), mist: themeColor('--mist'), accent: themeColor('--accent') };
+      dirty = true;
+    };
+
+    const resize = () => {
+      const scale = devicePixelRatio || 1;
+      const { width, height } = canvas.getBoundingClientRect();
+      canvas.width = Math.max(1, width * scale);
+      canvas.height = Math.max(1, height * scale);
+      projection
+        .translate([canvas.width / 2, canvas.height / 2])
+        .scale((Math.min(canvas.width, canvas.height) / 2) * 0.94);
+      dirty = true;
+    };
+
+    const render = () => {
+      const { width, height } = canvas;
+      context.clearRect(0, 0, width, height);
+      // 经纬网格
+      context.globalAlpha = 0.4;
+      context.beginPath();
+      path(graticule);
+      context.strokeStyle = colors.line;
+      context.lineWidth = Math.max(0.75, width * 0.0012);
+      context.stroke();
+      // 陆地
+      if (land) {
+        context.globalAlpha = 1;
+        context.beginPath();
+        path(land);
+        context.fillStyle = colors.mist;
+        context.fill();
+      }
+      // 球体轮廓
+      context.globalAlpha = 1;
+      context.beginPath();
+      path({ type: 'Sphere' });
+      context.strokeStyle = colors.line;
+      context.lineWidth = Math.max(1, width * 0.0016);
+      context.stroke();
+      // 航线（大圆弧）
+      context.globalAlpha = 0.85;
+      context.strokeStyle = colors.accent;
+      context.lineWidth = Math.max(1.25, width * 0.0022);
+      for (const leg of legGeometries) {
+        context.beginPath();
+        path(leg);
+        context.stroke();
+      }
+      // 地点圆点（只画朝向观察者的）
+      context.globalAlpha = 1;
+      context.fillStyle = colors.accent;
+      const center: [number, number] = [-rotation.lambda, -rotation.phi];
+      const radius = Math.max(2, width * 0.006);
+      for (const place of places) {
+        if (geoDistance(place.coords, center) > Math.PI / 2 - 0.03) continue;
+        const point = projection(place.coords);
+        if (!point) continue;
+        context.beginPath();
+        context.arc(point[0], point[1], radius, 0, Math.PI * 2);
+        context.fill();
+      }
+      context.globalAlpha = 1;
+    };
+
+    const frame = (time: number) => {
+      if (!dragging && !reducedMotion && time >= resumeAt) {
+        const delta = Math.min(64, time - lastFrameTime || 16);
+        rotation.lambda = (rotation.lambda + ROTATION_SPEED * delta + 360) % 360;
+        projection.rotate([rotation.lambda, rotation.phi]);
+        dirty = true;
+      }
+      lastFrameTime = time;
+      if (dirty) {
+        render();
+        dirty = false;
+      }
+      requestAnimationFrame(frame);
+    };
+
+    // 拖拽旋转：touch-pan-y 允许手机上纵向滚动页面，横向拖动地球。
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    canvas.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      canvas.setPointerCapture(event.pointerId);
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const deltaX = event.clientX - lastPointerX;
+      const deltaY = event.clientY - lastPointerY;
+      if (deltaX === 0 && deltaY === 0) return;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      rotation.lambda = (rotation.lambda + deltaX * 0.35 + 360) % 360;
+      rotation.phi = Math.min(90, Math.max(-90, rotation.phi + deltaY * 0.35));
+      projection.rotate([rotation.lambda, rotation.phi]);
+      dirty = true;
+    });
+    const endDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      resumeAt = performance.now() + 3000; // 拖拽结束 3 秒后恢复自转
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+
+    // 明暗主题切换时重新取色重绘。
+    new MutationObserver(refreshColors).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+    new ResizeObserver(resize).observe(canvas);
+
+    refreshColors();
+    resize();
+    requestAnimationFrame(frame);
+
+    // 滚动到可视区域才加载海岸线数据。
+    const landObserver = new IntersectionObserver(async ([entry]) => {
+      if (!entry.isIntersecting || land) return;
+      landObserver.disconnect();
+      try {
+        const response = await fetch('/data/land-110m.json');
+        if (!response.ok) throw new Error(`加载海岸线失败：HTTP ${response.status}`);
+        const topology = (await response.json()) as Topology<{ land: MultiPolygon }>;
+        land = feature(topology, topology.objects.land);
+        dirty = true;
+      } catch (error) {
+        console.error('旅行地球：', error);
+      }
+    });
+    landObserver.observe(canvas);
+  }
+</script>

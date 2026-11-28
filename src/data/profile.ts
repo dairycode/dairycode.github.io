@@ -12,9 +12,21 @@ interface TechGroup {
   items: { name: string; note: string }[];
 }
 
-interface Photo {
+interface TripPhoto {
   src: string;
   alt: string;
+}
+
+interface TripPlace {
+  name: string;
+  coords: [number, number]; // [经度, 纬度]
+}
+
+interface Trip {
+  year: number;
+  title: string;
+  places: TripPlace[];
+  photos: TripPhoto[];
 }
 
 const name = 'dairycode';
@@ -84,18 +96,32 @@ export const projects: Project[] = [
   },
 ];
 
-// 在 New Zealand 拍的照片，点击可以放大。
-export const photos: Photo[] = [
-  { src: '/images/photo-1.webp', alt: '蓝绿色的湖水和远处的雪山' },
-  { src: '/images/photo-2.webp', alt: '湖边的石砌小教堂' },
-  { src: '/images/photo-3.webp', alt: '湖水中的一棵孤树' },
-  { src: '/images/photo-4.webp', alt: '湖边的红色小木屋' },
-  { src: '/images/photo-5.webp', alt: '山谷上空的粉色晚霞' },
-  { src: '/images/photo-6.webp', alt: '草地上的苏格兰高地牛' },
+// 旅行行程：按年份倒序排列。坐标为 [经度, 纬度]，新增行程时地球会自动画出航线。
+export const trips: Trip[] = [
+  {
+    year: 2026,
+    title: '新西兰南岛',
+    places: [
+      { name: '基督城', coords: [172.636, -43.532] },
+      { name: '蒂卡波湖', coords: [170.282, -44.005] },
+      { name: '瓦纳卡', coords: [169.15, -44.703] },
+      { name: '格林诺奇', coords: [168.393, -44.854] },
+      { name: '皇后镇', coords: [168.663, -45.031] },
+      { name: '米尔福德峡湾', coords: [167.925, -44.672] },
+    ],
+    photos: [
+      { src: '/images/photo-1.webp', alt: '蓝绿色的湖水和远处的雪山' },
+      { src: '/images/photo-2.webp', alt: '湖边的石砌小教堂' },
+      { src: '/images/photo-3.webp', alt: '湖水中的一棵孤树' },
+      { src: '/images/photo-4.webp', alt: '湖边的红色小木屋' },
+      { src: '/images/photo-5.webp', alt: '山谷上空的粉色晚霞' },
+      { src: '/images/photo-6.webp', alt: '草地上的苏格兰高地牛' },
+    ],
+  },
 ];
 
 export const navItems = [
   { label: '个人项目', href: '#projects' },
   { label: '技术', href: '#tech' },
-  { label: '照片', href: '#photos' },
+  { label: '旅行', href: '#travel' },
 ];
