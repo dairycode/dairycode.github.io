@@ -2,7 +2,7 @@
   id="theme-toggle"
   type="button"
   aria-label="切换明暗主题"
-  class="rounded-full p-2 text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-neutral-900 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
+  class="grid size-11 shrink-0 place-items-center rounded-full border border-line text-muted transition-colors hover:bg-mist hover:text-ink"
 >
   <svg class="size-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
     <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
@@ -17,6 +17,10 @@
   const toggle = document.getElementById('theme-toggle');
   toggle?.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
-    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    try {
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    } catch {
+      // 浏览器禁用本地存储时，切换仍可在当前页面生效。
+    }
   });
 </script>

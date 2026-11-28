@@ -1,15 +1,16 @@
 ---
 interface Props {
   id: string;
-  title: string;
+  title?: string;
+  class?: string;
 }
 
-const { id, title } = Astro.props;
+const { id, title, class: className } = Astro.props;
 ---
 
-<section id={id} class="border-t border-neutral-200 py-16 sm:py-20 dark:border-neutral-800">
-  <h2 class="mb-8 text-sm font-medium tracking-widest text-neutral-400 dark:text-neutral-500">
-    {title}
-  </h2>
+<section id={id} class:list={['site-width', className]} aria-labelledby={title ? `${id}-heading` : undefined}>
+  {title && (
+    <h2 id={`${id}-heading`} class="mb-7 text-3xl leading-tight font-semibold tracking-[-0.045em] sm:mb-10 sm:text-4xl">{title}</h2>
+  )}
   <slot />
 </section>

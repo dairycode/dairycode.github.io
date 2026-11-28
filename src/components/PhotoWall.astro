@@ -1,0 +1,44 @@
+---
+import { photos } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="photos" title="照片" class="mt-14 border-t border-line pt-10 pb-12 sm:mt-20 sm:pt-13 sm:pb-16">
+  <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4">
+    {photos.map((photo) => (
+      <li>
+        <button type="button" data-photo={photo.src} data-photo-alt={photo.alt} class="block w-full overflow-hidden rounded-2xl bg-mist sm:rounded-panel">
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            loading="lazy"
+            decoding="async"
+            width="1600"
+            height="900"
+            class="aspect-3/2 w-full object-cover transition-transform duration-300 hover:scale-[1.03] motion-reduce:transition-none motion-reduce:hover:scale-100"
+          />
+        </button>
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<dialog id="photo-dialog" class="mx-auto max-w-[92vw] bg-transparent p-0 backdrop:bg-black/75">
+  <img id="photo-dialog-image" alt="" class="max-h-[85vh] max-w-full rounded-xl" />
+</dialog>
+
+<script>
+  const dialog = document.getElementById('photo-dialog') as HTMLDialogElement | null;
+  const image = document.getElementById('photo-dialog-image') as HTMLImageElement | null;
+  if (dialog && image) {
+    for (const trigger of document.querySelectorAll<HTMLButtonElement>('[data-photo]')) {
+      trigger.addEventListener('click', () => {
+        image.src = trigger.dataset.photo ?? '';
+        image.alt = trigger.dataset.photoAlt ?? '';
+        dialog.showModal();
+      });
+    }
+    // 点击图片或背景任意位置关闭，Esc 由原生 dialog 处理。
+    dialog.addEventListener('click', () => dialog.close());
+  }
+</script>

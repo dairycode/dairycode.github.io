@@ -29,7 +29,12 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     <!-- 在首帧绘制前确定主题，避免深色模式下闪白 -->
     <script is:inline>
       (() => {
-        const stored = localStorage.getItem('theme');
+        let stored;
+        try {
+          stored = localStorage.getItem('theme');
+        } catch {
+          // 无法读取本地存储时，使用系统主题。
+        }
         const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches;
         const isDark = stored ? stored === 'dark' : prefersDark;
         document.documentElement.classList.toggle('dark', isDark);

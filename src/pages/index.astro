@@ -1,28 +1,21 @@
 ---
-import About from '../components/About.astro';
-import Contact from '../components/Contact.astro';
-import Experience from '../components/Experience.astro';
 import Footer from '../components/Footer.astro';
-import Gallery from '../components/Gallery.astro';
 import Header from '../components/Header.astro';
 import Hero from '../components/Hero.astro';
-import Hobbies from '../components/Hobbies.astro';
+import Notes from '../components/Notes.astro';
+import PhotoWall from '../components/PhotoWall.astro';
 import Projects from '../components/Projects.astro';
-import Skills from '../components/Skills.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout>
+  <a href="#top" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-30 focus:rounded-full focus:bg-surface focus:px-5 focus:py-3">跳到正文</a>
   <Header />
-  <main id="top" class="mx-auto max-w-3xl px-6">
+  <main id="top" tabindex="-1">
     <Hero />
-    <About />
-    <Skills />
     <Projects />
-    <Experience />
-    <Gallery />
-    <Hobbies />
-    <Contact />
-    <Footer />
+    <Notes />
+    <PhotoWall />
   </main>
+  <Footer />
 </BaseLayout>

@@ -4,46 +4,46 @@ import { externalLinkAttrs } from '../utils/link';
 import Section from './Section.astro';
 
 const cardClass =
-  'group block h-full rounded-2xl border border-neutral-200 p-6 transition-colors dark:border-neutral-800';
+  'group flex h-full flex-col overflow-hidden rounded-panel border border-line bg-surface transition-colors hover:border-accent motion-reduce:transition-none';
 ---
 
-<Section id="projects" title="项目">
-  <ul class="grid gap-4 sm:grid-cols-2">
-    {
-      projects.map((project) => {
-        const body = (
-          <>
-            <h3 class="flex items-center justify-between font-medium text-neutral-900 dark:text-neutral-100">
+<Section id="projects" title="小项目" class="mt-14 border-t border-line pt-10 sm:mt-20 sm:pt-13">
+  <ul class="grid gap-4 md:grid-cols-3">
+    {projects.map((project) => (
+      <li>
+        <a href={project.href} {...externalLinkAttrs(project.href)} aria-label={`打开${project.name}`} class={cardClass}>
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.imageAlt ?? ''}
+              loading="lazy"
+              decoding="async"
+              width="1200"
+              height="750"
+              class="aspect-8/5 w-full border-b border-line object-cover"
+            />
+          ) : (
+            <div class="grid aspect-8/5 w-full place-items-center border-b border-line bg-mist" aria-hidden="true">
+              <div class="w-23 rounded-[1.4rem] border-[2.5px] border-line bg-canvas p-2.5 shadow-sm">
+                <p class="text-center text-[0.5rem] font-semibold text-muted">蒸蚌桌游</p>
+                <div class="mt-2 space-y-1.5">
+                  <div class="h-2.5 rounded-sm bg-line"></div>
+                  <div class="h-2.5 rounded-sm bg-line"></div>
+                  <div class="mx-auto h-5 w-11 rounded-md bg-accent/70"></div>
+                </div>
+              </div>
+            </div>
+          )}
+          <div class="flex grow flex-col p-6 sm:p-7">
+            <p class="text-xs font-medium text-accent">{project.category}</p>
+            <h3 class="mt-3 flex items-baseline justify-between gap-2 text-xl font-semibold tracking-tight">
               {project.name}
-              {project.href && (
-                <span
-                  class="text-neutral-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-neutral-900 dark:text-neutral-600 dark:group-hover:text-neutral-100"
-                  aria-hidden="true"
-                >
-                  ↗
-                </span>
-              )}
+              <span aria-hidden="true" class="text-base font-normal text-muted transition-colors group-hover:text-accent">↗</span>
             </h3>
-            <p class="mt-2 text-sm leading-relaxed text-neutral-500">{project.description}</p>
-            <p class="mt-4 text-xs text-neutral-400 dark:text-neutral-500">{project.tags.join(' / ')}</p>
-          </>
-        );
-        return (
-          <li>
-            {project.href ? (
-              <a
-                href={project.href}
-                {...externalLinkAttrs(project.href)}
-                class:list={[cardClass, 'hover:border-neutral-400 dark:hover:border-neutral-600']}
-              >
-                {body}
-              </a>
-            ) : (
-              <div class={cardClass}>{body}</div>
-            )}
-          </li>
-        );
-      })
-    }
+            <p class="mt-3 text-sm leading-relaxed text-muted">{project.description}</p>
+          </div>
+        </a>
+      </li>
+    ))}
   </ul>
 </Section>

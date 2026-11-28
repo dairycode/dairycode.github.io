@@ -1,9 +1,12 @@
 ---
 import { profile } from '../data/profile';
 
-const year = new Date().getFullYear(); // 构建时生成，静态站点每次部署更新
+const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-neutral-200 py-10 text-xs text-neutral-400 dark:border-neutral-800 dark:text-neutral-500">
-  © {year} {profile.name}
+<footer class="site-width flex items-center justify-between gap-3 py-8 text-sm text-muted sm:py-10">
+  <p>© {year} {profile.name}</p>
+  <a href="#top" class="inline-flex min-h-11 items-center gap-2 hover:text-accent">
+    回到顶部 <span aria-hidden="true">↑</span>
+  </a>
 </footer>

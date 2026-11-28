@@ -3,32 +3,62 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'PingFang SC', 'Hiragino Sans GB',
-    'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-mist: var(--mist);
+  --radius-panel: 1.75rem;
 }
 
 @layer base {
   html {
+    --canvas: #fbfbfa;
+    --surface: #fff;
+    --ink: #191b20;
+    --muted: #545c68;
+    --line: #e0e4e9;
+    --accent: #1a5fc4;
+    --mist: #ecf2f9;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem; /* 锚点跳转时避开吸顶导航 */
+    scroll-padding-top: 5.5rem;
     color-scheme: light;
   }
 
   html.dark {
+    --canvas: #101216;
+    --surface: #191d24;
+    --ink: #f3f5f8;
+    --muted: #abb5c3;
+    --line: #303842;
+    --accent: #93bcff;
+    --mist: #202c3c;
     color-scheme: dark;
   }
 
   body {
-    @apply bg-white text-neutral-800 antialiased dark:bg-neutral-950 dark:text-neutral-300;
+    @apply bg-canvas text-ink antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
   }
 
   ::selection {
-    @apply bg-neutral-900 text-white dark:bg-neutral-100 dark:text-neutral-900;
+    @apply bg-mist text-ink;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
+    html { scroll-behavior: auto; }
   }
+}
+
+@utility site-width {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
 }

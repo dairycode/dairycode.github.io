@@ -1,0 +1,15 @@
+---
+import { notes } from '../data/profile';
+import Section from './Section.astro';
+---
+
+<Section id="notes" title="想法" class="mt-14 border-t border-line pt-10 pb-10 sm:mt-20 sm:pt-13 sm:pb-16">
+  <ul class="divide-y divide-line">
+    {notes.map((note) => (
+      <li class="flex items-baseline justify-between gap-6 py-4">
+        <p class="leading-relaxed">{note.text}</p>
+        <time datetime={note.date} class="shrink-0 text-sm text-muted tabular-nums">{note.date.replaceAll('-', '.')}</time>
+      </li>
+    ))}
+  </ul>
+</Section>

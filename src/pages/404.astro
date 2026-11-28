@@ -1,8 +1,9 @@
 ---
+import { profile } from '../data/profile';
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="页面不存在 · Dairy Code">
+<BaseLayout title={`页面不存在 · ${profile.name}`}>
   <main class="mx-auto flex min-h-dvh max-w-3xl flex-col justify-center px-6">
     <p class="text-sm text-neutral-400">404</p>
     <h1 class="mt-2 text-2xl font-semibold text-neutral-900 dark:text-neutral-100">页面不存在</h1>
